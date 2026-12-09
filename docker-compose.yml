@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:16
+    container_name: crfms-db
+    environment:
+      POSTGRES_DB: crfms
+      POSTGRES_USER: crfms
+      POSTGRES_PASSWORD: crfms
+    ports:
+      - "5432:5432"
+    volumes:
+      - crfms-data:/var/lib/postgresql/data
+volumes:
+  crfms-data:
